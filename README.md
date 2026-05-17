@@ -1,16 +1,137 @@
-# React + Vite
+# Real-Time Collaborative Editor with AWS Deployment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time collaborative code editor built using React, Node.js, Socket.IO, and Yjs, fully containerized with Docker and deployed on AWS ECS Fargate behind an Application Load Balancer.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Real-time collaborative editing
+- WebSocket communication using Socket.IO
+- Shared document synchronization using Yjs
+- Dockerized frontend and backend
+- AWS ECS Fargate deployment
+- AWS ECR container registry integration
+- Application Load Balancer with health checks
+- Scalable cloud deployment architecture
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+- React
+- Vite
+
+### Backend
+- Node.js
+- Express
+- Socket.IO
+- Yjs
+
+### DevOps / Cloud
+- Docker
+- AWS ECS Fargate
+- AWS ECR
+- AWS Application Load Balancer
+- Target Groups
+- Health Checks
+
+---
+
+## Project Architecture
+
+```text
+User
+   ↓
+Application Load Balancer
+   ↓
+AWS ECS Fargate
+   ↓
+Docker Container
+   ↓
+Node.js + Socket.IO Server
+```
+
+---
+
+## Docker Setup
+
+### Build Backend Image
+
+```bash
+docker buildx build --platform linux/amd64 -t docker-aws/server:latest --load .
+```
+
+### Push to AWS ECR
+
+```bash
+docker push <your-ecr-uri>
+```
+
+---
+
+## AWS Deployment
+
+This project was deployed using:
+
+- AWS ECS Fargate
+- Application Load Balancer
+- IP-based Target Groups
+- Docker container images stored in AWS ECR
+
+Health checks were configured for scalable deployment and service availability.
+
+---
+
+## Run Locally
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+---
+
+## Backend Health Route
+
+```bash
+/health
+```
+
+---
+
+## Future Improvements
+
+- CI/CD with GitHub Actions
+- HTTPS using AWS ACM
+- Custom domain support
+- Monitoring with CloudWatch
+- Infrastructure as Code using Terraform
+
+---
+
+## Learning Outcomes
+
+Through this project I learned:
+
+- Docker containerization
+- AWS ECS deployment
+- Cloud networking and load balancing
+- Target groups and health checks
+- Production debugging
+- Real-time communication systems
+- DevOps deployment workflows
+
+---
+
+## Author
+
+Tanay Chhabra
